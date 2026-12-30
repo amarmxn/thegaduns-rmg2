@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>The Gaduns 2: Gelut Jalanan</title>
+<meta name="claude:search" content="Game berantem menyamping 3D bergaya kartun anime, dimainkan mendatar di HP atau komputer. Pilih satu dari sembilan jagoan bersepatu roda The Gaduns, lalu pukul, tendang, lompat, dan keluarkan skill melawan geng papan luncur di Summa, Parkiran TSM, dan Papuri, dengan bos di tiap stage. Beat 'em up seperti Teenage Mutant Ninja Turtles atau Streets of Rage.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d28">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="hp">
+  <canvas id="gl"></canvas>
+  <div id="muat"><h2>The Gaduns 2</h2><span id="muatT">Pemanasan dulu…</span></div>
+
+  <section id="menu" hidden>
+    <h1 aria-label="The Gaduns 2: Gelut Jalanan"><span class="the">The</span><span>Gaduns <span class="dua">2</span></span><span class="sub">Gelut Jalanan</span></h1>
+    <div class="bawah"><div class="opsi"><button class="besar" id="mMain">Gelut!</button><button class="besar dua" id="mBareng">Main bareng</button></div><div class="opsi"><button class="kecil" id="oSulit"></button><button class="kecil" id="oArah"></button><button class="kecil" data-musik>Musik</button><button class="kecil" data-suara>Suara</button></div><p id="mRekor"></p></div>
+  </section>
+
+  <section id="pilih" hidden>
+    <header class="atas"><button class="kecil" id="pBalik" aria-label="Kembali ke menu">‹</button><h2>Pilih jagoan</h2><button class="besar" id="pOke">Siap gelut!</button></header>
+    <img id="pGambar" alt="">
+    <div class="kanan"><div id="pKotak" role="radiogroup" aria-label="Pilih jagoan"></div><div class="info"><div><b id="pNama" role="status"></b><p id="pD"></p><p><span id="pJurus"></span><br><span id="pGuna"></span></p></div><div id="pBatang"></div><div id="pGerak"></div></div></div>
+  </section>
+
+  <section id="pilihStage" hidden><header class="atas"><button class="kecil" id="sBalik" aria-label="Kembali ke pilih jagoan">‹</button><h2>Pilih stage</h2></header><div id="sKartu"></div></section>
+
+  <section id="bareng" hidden>
+    <header class="atas"><button class="kecil" id="rBalik" aria-label="Kembali">‹</button><h2>Main bareng</h2><button class="besar" id="rMulai" hidden>Mulai!</button></header>
+    <div id="rAwal" hidden><label>Nama kamu<input id="rNama" maxlength="10" autocomplete="off" placeholder="Bebas"></label><div class="dua"><div><b>Bikin ruang baru</b><p>Kamu dapat kode, teman masuk pakai kode itu. Maksimal 4 orang.</p><button class="besar" id="rBikin">Bikin ruang</button></div><div><b>Punya kode?</b><input id="rIsi" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" aria-label="Kode ruang"><button class="besar" id="rMasuk">Masuk</button></div></div></div>
+    <div id="rRuang" hidden><div id="rAtas"><p>Kode ruang <b id="rKode"></b></p><button class="kecil" id="rBagi">Bagikan</button><div id="rStage" role="radiogroup" aria-label="Pilih stage"></div></div><div id="rKursi"></div><div id="rJagoan" role="radiogroup" aria-label="Pilih jagoan"></div></div>
+    <p id="rStatus" role="status"></p>
+  </section>
+
+  <section id="hud" hidden>
+    <div id="stik" class="sentuh"><div id="stikD"><i id="kenop"></i></div></div>
+    <div id="kiriAtas"><img id="hFoto" alt=""><div id="hBar"><p><b id="hNama"></b><b id="hNyawa"></b></p><div class="bar"><i id="hDarah"></i></div><div class="bar pw"><i id="hPower"></i></div></div></div>
+    <div id="hTeman"></div>
+    <div id="hLawan" hidden><b id="hLawanN"></b><div class="bar"><i id="hLawanD"></i></div></div>
+    <div id="hBos" hidden><span id="hBosN"></span><div class="bar"><i id="hBosD"></i></div></div>
+    <div id="kananAtas"><span id="hNilai" class="gr">0</span><button id="jeda" aria-label="Jeda"><i></i><i></i></button></div>
+    <div id="kombo" hidden><span id="komboN"></span><br>kombo</div>
+    <div id="pesan" role="status"></div>
+    <div id="maju" hidden>Maju <svg viewBox="0 0 46 34" aria-hidden="true"><path d="M3 11h20V3l20 14-20 14v-8H3z"/></svg></div>
+    <div id="ajar" hidden><kbd>← ↑ ↓ →</kbd>jalan<kbd>J</kbd>pukul<kbd>K</kbd>tendang<kbd>L</kbd>lompat<kbd>Shift</kbd>ngebut<kbd>H</kbd>skill</div>
+    <div id="aksiku" class="sentuh">
+      <button id="bPukul" aria-label="Pukul"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M14 26q0-6 6-6h2v-3q0-5 5-5t5 4q2-3 6-2 4 1 4 5 6-1 7 5l2 14q1 14-13 14H28q-10 0-12-10z"/></svg>PUKUL</button>
+      <button id="bTendang" aria-label="Tendang"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10h13l2 15 11 4q4 2 4 8H18z" fill="currentColor"/><g fill="currentColor"><circle cx="22" cy="44" r="5"/><circle cx="34" cy="44" r="5"/><circle cx="46" cy="44" r="5"/></g><path d="M4 18h9M2 28h10M5 38h8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>TENDANG</button>
+      <button id="bLompat" aria-label="Lompat"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8 52 30H40v14H24V30H12z" fill="currentColor"/><path d="M14 55h36" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>LOMPAT</button>
+      <button id="bNgebut" aria-label="Ngebut"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14l18 18-18 18M32 14l18 18-18 18" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="bSkill" aria-label="Skill"><img id="sFoto" alt="" draggable="false"><i id="sIsi"></i><b></b></button>
+    </div>
+  </section>
+
+  <p id="stat" role="status" hidden></p>
+  <small id="versi"></small>
+
+  <div id="cut" hidden><div class="pita"><img id="cGambar" alt=""></div><b id="cNama"></b></div>
+  <button id="kata" hidden><img id="kFoto" alt=""><p><b id="kNama"></b><span id="kTeks"></span><br><small>Ketuk untuk lanjut</small></p></button>
+
+  <section id="pJeda" class="panel" hidden><div><h2 id="jJudul">Istirahat dulu</h2><button class="besar" id="jLanjut">Lanjut gelut</button><div class="baris"><button class="kecil" id="jMenu">Menu</button><button class="kecil" data-musik>Musik</button><button class="kecil" data-suara>Suara</button></div><ul id="jJurus" aria-label="Jurus jagoan"></ul><p class="ket"><i class="tP">P</i> pukul <i class="tT">T</i> tendang <i class="tS">S</i> ngebut lalu pukul atau tendang</p></div></section>
+  <section id="pKalah" class="panel" hidden><div><h2>Tepar!</h2><span class="ang" id="kNilai"></span><p>Lanjut dari sini dengan 3 nyawa. Skor mulai dari nol lagi.</p><div class="baris"><button class="besar" id="kLagi">Gelut lagi</button><button class="kecil" id="kMenu">Menu</button></div></div></section>
+  <section id="pTamat" class="panel" hidden><div><h2 id="tJudul"></h2><p id="tTeks"></p><span class="ang" id="tNilai"></span><p id="tRekor"></p><dl><div><dt>Waktu</dt><dd id="tWaktu"></dd></div><div><dt>Kombo</dt><dd id="tKombo"></dd></div><div><dt>Musuh</dt><dd id="tMusuh"></dd></div></dl><div class="baris"><button class="besar" id="tLanjut">Lanjut</button><button class="kecil" id="tMenu">Menu</button></div></div></section>
+</main>
+<script src="js/rm/three.min.js"></script>
+<script src="js/rm/anak.js"></script>
+<script src="js/rm/model.js"></script>
+<script src="js/rm/parkiran.js"></script>
+<script src="js/rm/pemain.js"></script>
+<script src="js/rm/anime.js"></script>
+<script src="js/rm/suara.js"></script>
+<script src="js/petarung.js"></script>
+<script src="js/gerakan.js"></script>
+<script src="js/efek.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/online.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
